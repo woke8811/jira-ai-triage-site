@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Jira AI Triage</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1 {
+            font-size: 1.8em;
+            margin-bottom: 0.5em;
+        }
+        h2 {
+            font-size: 1.3em;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+        ul, ol {
+            padding-left: 1.5em;
+        }
+        li {
+            margin-bottom: 0.5em;
+        }
+        .last-updated {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 2em;
+        }
+        mark {
+            background-color: #fff59d;
+            padding: 2px 4px;
+            font-weight: bold;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <h1>Privacy Policy</h1>
+    <p class="last-updated">Last updated: 2026-12-21</p>
+
+    <h2>1. Who we are</h2>
+    <p><strong>Company/Developer:</strong> WFGuoKe (Individual Developer)</p>
+    <p><strong>Department/Support Contact:</strong> 2792034470@qq.com</p>
+    <p><strong>App Name:</strong> Jira AI Triage</p>
+
+    <h2>2. What this app does</h2>
+    <p>Jira AI Triage is a Jira app designed to assist with issue triage. It provides deterministic, rule-based suggestions for prioritizing and labeling issues. It does not use Large Language Models (LLMs), paid AI services, or external network calls for its core logic. Processing runs in the app's Atlassian Forge resolver ; the app code itself makes no external network calls (see Section 4).</p>
+
+    <h2>3. Data Accessed</h2>
+    <p>This app uses the <strong><code>read:jira-work</code></strong> and <strong><code>write:jira-work</code></strong> scopes. All API calls are made using <code>api.asUser()</code>, meaning the app acts with the permissions of the logged-in user.</p>
+    
+    <h3>Specific Data Fields Accessed:</h3>
+    <ul>
+        <li><strong>Current Issue Context:</strong> Key, Summary, Description (text), Issue Type, Priority, Creation Date.</li>
+        <li><strong>Triage Queue Context:</strong> Issues within the current project where status category is not "Done" (limit 50), the most recent 50, then ranked by triage score for display. Fields used: Key, Summary, Description, Issue Type, Priority, Status, Creation Date, and Assignee display name (extracted from the assignee object returned by Jira).</li>
+        <li><strong>Actions:</strong> Priority name, Labels, Comments (user-edited drafts).</li>
+    </ul>
+
+    <h2>4. How Data is Used &amp; Processed</h2>
+    <ul>
+        <li><strong>Deterministic Logic:</strong> The app analyzes issue text using local JavaScript rules (<code>triage.js</code>). It calculates priority scores, extracts up to 3 summary points, and suggests labels.</li>
+        <li><strong>No External Processing:</strong> There are no outbound HTTP requests to third-party AI or analytics providers from the application code.</li>
+        <li><strong>Forge Platform Logs:</strong> While the app code does not send data externally, Atlassian Forge (the hosting platform) may retain logs and execution metrics in accordance with Atlassian's Privacy Policy.</li>
+    </ul>
+
+    <h2>5. Human Control</h2>
+    <ul>
+        <li><strong>Read-Only Suggestions:</strong> Triage suggestions are informational only. Opening the panel or queue page triggers a read of issue data to compute suggestions; no changes are written to your Jira instance until you explicitly click Apply or Post.</li>
+        <li><strong>Manual Apply:</strong> You must click "Apply priority &amp; labels" to commit priority or label changes. Note: applying labels replaces the issue's existing labels with the suggested set rather than appending to them.</li>
+        <li><strong>Editable Comments:</strong> Generated comment drafts are editable. You must click "Post draft as comment" to publish any text.</li>
+    </ul>
+
+    <h2>6. Storage, Sharing, and Sale</h2>
+    <ul>
+        <li><strong>No Local Storage:</strong> The app does not use <code>localStorage</code>, <code>sessionStorage</code>, <code>IndexedDB</code>, or Forge Storage API calls.</li>
+        <li><strong>No Sale:</strong> We do not sell user data.</li>
+        <li><strong>Sharing:</strong> Data is not shared with third parties. The only data exchange is with Atlassian's Jira and Forge infrastructure to render the app and execute user-initiated actions.</li>
+        <li><strong>Platform Note:</strong> Atlassian's processing of Forge runtime logs is governed by Atlassian's terms and is not controlled by this app.</li>
+    </ul>
+
+    <h2>7. Security</h2>
+    <p>Security is handled by Jira's permission model. Because the app uses <code>asUser()</code>, it can only perform actions that the specific logged-in user is authorized to perform. The app code uses the <code>write:jira-work</code> scope only to update issue priority/labels and post comments when you click Apply or Post.</p>
+
+    <h2>8. Your Choices &amp; Removal</h2>
+    <ul>
+        <li>You can uninstall the app at any time.</li>
+        <li>Because the app writes changes (priority/labels/comments) to Jira issues, previously applied changes will remain in Jira after uninstallation. You may need to manually revert changes in Jira if desired.</li>
+        <li>Uninstalling removes the app's ability to access your data.</li>
+    </ul>
+
+    <h2>9. Contact</h2>
+    <p>For privacy inquiries, contact: 2792034470@qq.com</p>
+
+    <h2>10. Changes</h2>
+    <p>We may update this policy. Significant changes will be notified via the app listing page or email.</p>
+
+</body>
+</html>
